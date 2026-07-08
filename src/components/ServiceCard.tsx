@@ -94,7 +94,7 @@ export default function ServiceCard({ service, isSelected, onSelect }: ServiceCa
             Investment
           </span>
           <span className="font-sans text-lg font-extrabold tracking-tight">
-            ${service.price}
+            ₹{service.price.toLocaleString()}
           </span>
         </div>
         

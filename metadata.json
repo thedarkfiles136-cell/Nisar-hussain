@@ -1,6 +1,6 @@
 {
-  "name": "Massage Therapy",
-  "description": "A serene, luxurious portal for discovering professional therapeutic massages, personalized mood-based treatment matching, and scheduling custom wellness sessions.",
+  "name": "Nirvana Home Massage",
+  "description": "Book luxury at-home professional doorstep massage therapy from lead specialist Nisar Awan. Session price ₹5,000/hour, customized to your wellness mood.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

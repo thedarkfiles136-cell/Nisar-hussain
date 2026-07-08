@@ -5,7 +5,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Calendar, Clock, User, Check, TicketCheck, Phone, Mail, FileText, ChevronRight, AlertCircle } from 'lucide-react';
+import { Calendar, Clock, User, Check, TicketCheck, Phone, Mail, FileText, ChevronRight, AlertCircle, MapPin } from 'lucide-react';
 import { MassageService, Therapist, AddOn, Booking } from '../types';
 import { THERAPISTS, ADD_ONS } from '../data';
 
@@ -25,6 +25,7 @@ export default function BookingForm({ selectedService, onBookingSuccess }: Booki
   const [clientName, setClientName] = useState('');
   const [clientEmail, setClientEmail] = useState('');
   const [clientPhone, setClientPhone] = useState('');
+  const [address, setAddress] = useState('');
   const [notes, setNotes] = useState('');
 
   // Form error states
@@ -123,6 +124,10 @@ export default function BookingForm({ selectedService, onBookingSuccess }: Booki
       setError('Please enter your telephone number.');
       return;
     }
+    if (!address.trim()) {
+      setError('Please enter your complete home address (where therapist Nisar Awan will visit).');
+      return;
+    }
 
     const newBooking: Booking = {
       id: `booking-${Math.random().toString(36).substr(2, 9)}`,
@@ -134,6 +139,7 @@ export default function BookingForm({ selectedService, onBookingSuccess }: Booki
       clientName,
       clientEmail,
       clientPhone,
+      address,
       notes,
       totalPrice,
     };
@@ -326,7 +332,7 @@ export default function BookingForm({ selectedService, onBookingSuccess }: Booki
                       </div>
                     </div>
                     <span className="font-sans text-xs font-bold text-stone-700 shrink-0 ml-2">
-                      +${addon.price}
+                      +₹{addon.price}
                     </span>
                   </div>
                 );
@@ -378,6 +384,18 @@ export default function BookingForm({ selectedService, onBookingSuccess }: Booki
               </div>
 
               <div className="relative">
+                <MapPin className="absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
+                <input
+                  id="client-address-input"
+                  type="text"
+                  placeholder="Your Home / Service Address (Where Nisar Awan will visit)"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  className="w-full bg-white border border-stone-200 rounded-xl py-2 pl-9 pr-4 font-sans text-xs text-stone-800 focus:outline-none focus:ring-1 focus:ring-stone-400 focus:border-stone-400 placeholder:text-stone-400"
+                />
+              </div>
+
+              <div className="relative">
                 <FileText className="absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
                 <textarea
                   id="client-notes-input"
@@ -399,17 +417,63 @@ export default function BookingForm({ selectedService, onBookingSuccess }: Booki
             </div>
           )}
 
+          {/* At-Home Service Travel Payment Policy */}
+          <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl space-y-3">
+            <div>
+              <h5 className="font-sans text-[11px] font-bold text-amber-800 uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                <MapPin className="w-3.5 h-3.5 text-amber-700" />
+                At-Home Doorstep Service Terms
+              </h5>
+              <p className="font-sans text-[10px] text-amber-700 leading-normal">
+                Specialist <strong>Nisar Awan</strong> will travel directly to your house to provide treatment. 
+                <strong> Travel & conveyance expenses (Ana-Jana charges)</strong> are to be fully paid/reimbursed by the client directly to the therapist upon arrival.
+              </p>
+            </div>
+
+            <div className="border-t border-amber-200/60 pt-2.5">
+              <h5 className="font-sans text-[11px] font-bold text-emerald-800 uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                <Check className="w-3.5 h-3.5 text-emerald-700" />
+                Payment Split Policy (भुगतान नियम)
+              </h5>
+              <p className="font-sans text-[10px] text-emerald-850 leading-relaxed font-semibold">
+                • 50% payment location par pahunchne par (on arrival at your location)
+              </p>
+              <p className="font-sans text-[10px] text-emerald-850 leading-relaxed font-semibold">
+                • 50% payment kaam khatam hone ke baad (after session completion)
+              </p>
+            </div>
+            
+            <div className="border-t border-amber-200/60 pt-2.5">
+              <h5 className="font-sans text-[11px] font-bold text-stone-850 uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                <AlertCircle className="w-3.5 h-3.5 text-stone-700" />
+                Service Scope Notice (ज़रूरी सूचना)
+              </h5>
+              <p className="font-sans text-[10.5px] text-stone-700 leading-relaxed">
+                यहाँ <strong>सिर्फ और सिर्फ पूरे बदन की मालिश (Professional Full Body Massage Therapy Only)</strong> की जाएगी, इसके अलावा और कुछ नहीं। 
+              </p>
+              <p className="font-sans text-[10px] text-stone-600 mt-1 italic">
+                बाकी किसी भी जानकारी या सवाल के लिए आप बेझिझक पहले <strong>कॉल करके पूछ लें (Baki baat call kar ke puch lo)</strong>.
+              </p>
+            </div>
+
+            <div className="border-t border-amber-200/60 pt-2.5">
+              <p className="font-sans text-[10.5px] text-red-700 font-bold leading-normal">
+                ⚠️ ध्यान दें: Phone kar ke booking confirm karwani ho gi (बुकिंग फाइनल करने के लिए कॉल करना ज़रूरी है).
+              </p>
+            </div>
+          </div>
+
           {/* Summary & Submit */}
           <div className="pt-4 border-t border-stone-200/80">
             <div className="flex justify-between items-center mb-4">
               <div>
-                <span className="font-sans text-xs text-stone-500 font-medium">Estimated Total Price</span>
+                <span className="font-sans text-xs text-stone-500 font-medium">Massage Treatment Charge</span>
                 <span className="block font-sans text-2xl font-extrabold text-stone-800">
-                  ${totalPrice}
+                  ₹{totalPrice.toLocaleString()}
                 </span>
               </div>
-              <div className="text-right text-[11px] text-stone-500 font-medium font-sans">
-                No deposit needed • Pay after session
+              <div className="text-right text-[10px] text-stone-500 font-medium font-sans">
+                + travel cost paid directly • 50/50 payment split
               </div>
             </div>
 
@@ -418,7 +482,7 @@ export default function BookingForm({ selectedService, onBookingSuccess }: Booki
               type="submit"
               className="w-full flex items-center justify-center gap-2 bg-stone-800 hover:bg-stone-900 text-white font-sans text-xs font-bold tracking-wider uppercase py-3.5 px-6 rounded-xl transition-colors shadow-sm"
             >
-              Confirm Wellness Reservation
+              Submit & Call to Confirm Booking
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>

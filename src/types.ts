@@ -43,6 +43,7 @@ export interface Booking {
   clientName: string;
   clientEmail: string;
   clientPhone: string;
+  address: string;
   notes?: string;
   totalPrice: number;
 }

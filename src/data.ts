@@ -8,113 +8,81 @@ import { MassageService, Therapist, AddOn, MoodOption } from './types';
 export const MASSAGE_SERVICES: MassageService[] = [
   {
     id: 'swedish-serenity',
-    name: 'Swedish Serenity Massage',
-    description: 'A classic, gentle full-body therapy designed to melt away stress, improve blood circulation, and deliver a state of complete physical and mental relaxation.',
-    price: 95,
+    name: 'Swedish Serenity (At-Home Service)',
+    description: 'A classic, highly relaxing 1-hour full-body massage delivered directly in the comfort of your home. Perfect for melting away mental stress and superficial muscle stiffness.',
+    price: 5000,
     duration: 60,
-    benefits: ['Relieves superficial muscle tension', 'Boosts lymphatic circulation', 'Deeply calms the nervous system'],
-    suitableFor: ['First-time spa-goers', 'General stress relief', 'Mild muscle fatigue'],
+    benefits: ['Deep muscle relaxation', 'Boosts blood circulation', 'Complete comfort of your home'],
+    suitableFor: ['First-time clients', 'General stress relief', 'Overcoming body fatigue'],
     category: 'relaxation',
-    oilRecommendation: 'Sweet Almond & Lavender Essential Oil'
+    oilRecommendation: 'Organic Lavender & Sweet Almond Oil'
   },
   {
     id: 'deep-tissue-relief',
-    name: 'Deep Tissue Muscle Relief',
-    description: 'Targeted therapy applying slow, deliberate, deep pressure to reach underlying muscle layers and connective tissue. Ideal for releasing chronic tightness and persistent knots.',
-    price: 110,
+    name: 'Deep Tissue Muscle Relief (At-Home Service)',
+    description: 'Focused 1-hour deep-pressure therapeutic massage to reach underlying muscle layers. Ideal for releasing chronic tightness, stiff shoulders, and back knots.',
+    price: 5000,
     duration: 60,
-    benefits: ['Releases chronic muscle knots', 'Improves joint range of motion', 'Helps recover from intense athletic activity'],
-    suitableFor: ['Athletes and active individuals', 'People with chronic back or neck stiffness', 'Deep-pressure enthusiasts'],
+    benefits: ['Releases back and neck tension', 'Dissolves stubborn muscle knots', 'Restores natural mobility'],
+    suitableFor: ['Athletes and active individuals', 'People with chronic back stiffness', 'Deep-pressure lovers'],
     category: 'therapeutic',
-    oilRecommendation: 'Arnica & Peppermint Deep Release Oil'
+    oilRecommendation: 'Therapeutic Arnica & Peppermint Oil Blend'
   },
   {
     id: 'sacred-hot-stone',
-    name: 'Sacred Hot Stone Therapy',
-    description: 'Smooth, heated basalt river stones are strategically placed on energy centers and integrated into massage strokes. The deep-penetrating heat loosens muscles and fosters a profound meditative state.',
-    price: 130,
-    duration: 75,
-    benefits: ['Deep heat muscle relaxation', 'Enhances deep sleep quality', 'Balances physical and spiritual energy flow'],
-    suitableFor: ['Highly stressed individuals', 'People sensitive to cold', 'Chronic anxiety relief'],
+    name: 'Sacred Hot Stone Therapy (At-Home Service)',
+    description: 'Heated stones are integrated with rhythmic strokes to deliver deeply penetrating warmth. Restores energy flow and provides profound muscular release.',
+    price: 5000,
+    duration: 60,
+    benefits: ['Deep penetrating heat therapy', 'Calms the nervous system', 'Induces deep restorative sleep'],
+    suitableFor: ['Highly stressed individuals', 'Cold-sensitive bodies', 'Aching muscles'],
     category: 'specialty',
-    oilRecommendation: 'Warm Jojoba & Sandalwood Oil'
+    oilRecommendation: 'Warm Sesame & Sandalwood Oil'
   },
   {
     id: 'aromatherapy-fusion',
-    name: 'Aromatherapy Herbal Fusion',
-    description: 'A customized sensory journey utilizing high-grade, organic essential oils carefully blended to restore emotional harmony, alleviate physical tension, and revive energy.',
-    price: 105,
+    name: 'Aromatherapy Herbal Fusion (At-Home Service)',
+    description: 'A sensory 1-hour healing journey using custom organic botanical oils. Relaxing stroke work tailored to balance your body and peace of mind.',
+    price: 5000,
     duration: 60,
-    benefits: ['Restores emotional equilibrium', 'Reduces head and neck tension', 'Invigorates mental clarity or fosters deep rest'],
-    suitableFor: ['Mood-based healing', 'Chronic sinus or stress headaches', 'Scent lovers looking for a sensory escape'],
+    benefits: ['Balances mood and energy', 'Relieves mental fatigue', 'Deep hydration for the skin'],
+    suitableFor: ['Aromatherapy enthusiasts', 'Anxiety and stress relief', 'Restoring mental clarity'],
     category: 'relaxation',
-    oilRecommendation: 'Custom organic Blend (Ylang-Ylang, Bergamot & Chamomile)'
-  },
-  {
-    id: 'zen-reflexology',
-    name: 'Zen Meridian Reflexology',
-    description: 'Focused pressure-point therapy targeting specific zones in the feet and hands corresponding to major organs and bodily systems, releasing blocked energy nationwide.',
-    price: 80,
-    duration: 45,
-    benefits: ['Improves system-wide energy flow', 'Relieves heavy, fatigued feet', 'Reduces overall tension quickly'],
-    suitableFor: ['On-the-go professionals', 'People who stand for long hours', 'Anyone seeking rapid stress relief'],
-    category: 'specialty',
-    oilRecommendation: 'Eucalyptus & Rosemary Revitalizing Gel'
-  },
-  {
-    id: 'prenatal-nurture',
-    name: 'Nurturing Prenatal Massage',
-    description: 'A deeply comforting therapy specifically designed for expectant mothers (past their first trimester). Focuses on alleviating pregnancy discomforts, swelling, and back fatigue using supportive positioning.',
-    price: 100,
-    duration: 60,
-    benefits: ['Relieves lower back and hip discomfort', 'Reduces ankle and leg fluid retention', 'Provides a safe, nurturing space for maternal rest'],
-    suitableFor: ['Pregnant women in 2nd or 3rd trimester', 'Mothers-to-be seeking gentle relief'],
-    category: 'relaxation',
-    oilRecommendation: 'Hypoallergenic Grape seed & Calendula Oil'
+    oilRecommendation: 'Custom Organic Botanical Oil Blend'
   }
 ];
 
 export const THERAPISTS: Therapist[] = [
   {
-    id: 'aria-chen',
-    name: 'Aria Chen, LMT',
-    role: 'Senior Therapeutic Specialist',
-    specialties: ['Deep Tissue', 'Myofascial Release', 'Sacred Hot Stone'],
-    rating: 4.9,
-    reviewsCount: 142,
-    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=256&h=256',
-    bio: 'With over 8 years of clinical experience, Aria combines anatomical knowledge with therapeutic touch to release chronic holding patterns.'
-  },
-  {
-    id: 'marcus-vance',
-    name: 'Marcus Vance, LMT',
-    role: 'Zen & Relaxation Expert',
-    specialties: ['Swedish Serenity', 'Aromatherapy', 'Reflexology'],
+    id: 'nisar-awan',
+    name: 'Nisar Awan, LMT',
+    role: 'Lead Healing & Massage Specialist',
+    specialties: ['Swedish Massage', 'Deep Tissue Therapy', 'Aromatherapy', 'Sacred Hot Stone'],
     rating: 5.0,
-    reviewsCount: 198,
+    reviewsCount: 245,
     avatar: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=256&h=256',
-    bio: 'Marcus is dedicated to creating a deeply peaceful cocoon for his clients, blending rhythmic Swedish flow with hand-selected botanical essences.'
+    bio: 'Lead therapist with years of clinical expertise. Nisar specializes in premium, professional home-service therapy, bringing complete rejuvenation and healing to your doorstep.'
   }
 ];
 
 export const ADD_ONS: AddOn[] = [
   {
-    id: 'lavender-steam',
-    name: 'Lavender Facial Steam & Compress',
-    price: 15,
-    description: 'Hot towels infused with pure lavender distillate to open pores and soothe facial tension.'
+    id: 'travel-reimbursement',
+    name: 'Standard Travel Fee (Paid to Therapist)',
+    price: 0,
+    description: 'Required: Travel expenses (transportation/conveyance cost) must be paid separately on arrival.'
   },
   {
-    id: 'cbd-infusion',
-    name: 'Premium Organic CBD Oil Upgrade',
-    price: 25,
-    description: 'Infusion of high-potency, cold-pressed CBD oil to accelerate deep tissue inflammation relief.'
+    id: 'lavender-steam',
+    name: 'Lavender Facial Warm Compress',
+    price: 500,
+    description: 'Hot towels infused with organic lavender to open pores and soothe facial tension.'
   },
   {
     id: 'scalp-nourish',
-    name: 'Nourishing Warm Oil Scalp Treatment',
-    price: 20,
-    description: 'A restorative massage of the scalp using a warm rosemary and argan oil conditioning blend.'
+    name: 'Nourishing Warm Oil Scalp Massage',
+    price: 800,
+    description: 'Restorative massage of the scalp using a warm argan & rosemary oil blend.'
   }
 ];
 

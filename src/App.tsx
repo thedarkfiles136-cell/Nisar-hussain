@@ -54,10 +54,10 @@ export default function App() {
             </div>
             <div className="text-left">
               <h1 className="font-sans text-xl font-black tracking-widest text-stone-900 uppercase">
-                Nirvana Spa
+                Nirvana Home Massage
               </h1>
               <p className="font-sans text-[10px] font-bold tracking-wider text-stone-500 uppercase leading-none mt-0.5">
-                Holistic Massage Therapy & Wellness
+                Premium Doorstep At-Home Service
               </p>
             </div>
           </div>
@@ -66,17 +66,22 @@ export default function App() {
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
             <div className="flex items-center gap-1.5 text-stone-600 bg-stone-100 px-3 py-1.5 rounded-full">
               <Clock className="w-3.5 h-3.5 text-stone-500" />
-              <span className="font-semibold">Open Daily: 9:00 AM – 7:30 PM</span>
+              <span className="font-semibold">Flexible Bookings Daily</span>
             </div>
             
             <div className="flex items-center gap-1.5 text-stone-600 bg-stone-100 px-3 py-1.5 rounded-full">
               <MapPin className="w-3.5 h-3.5 text-stone-500" />
-              <span>452 Oasis Blvd, Suite A</span>
+              <span className="font-semibold">At-Home Service (We Travel To You)</span>
             </div>
 
             <div className="flex items-center gap-1.5 text-stone-600 bg-stone-100 px-3 py-1.5 rounded-full">
               <Phone className="w-3.5 h-3.5 text-stone-500" />
-              <span className="font-bold">(800) 555-SERENE</span>
+              <span className="font-bold">+91 7051752305</span>
+            </div>
+
+            <div className="flex items-center gap-1.5 text-stone-600 bg-stone-100 px-3 py-1.5 rounded-full">
+              <span className="font-bold text-stone-500 font-mono">@</span>
+              <span className="font-semibold text-stone-700">nisarawan391@gmail.com</span>
             </div>
           </div>
 
@@ -108,6 +113,25 @@ export default function App() {
                 <p className="font-sans text-xs text-stone-300 max-w-md mt-1.5 leading-relaxed">
                   Every stroke, heated stone, and botanical essence is chosen with medical-grade expertise to melt muscular tension, clear your mind, and restore vitality.
                 </p>
+              </div>
+            </div>
+
+            {/* Service Scope Notice Alert Block */}
+            <div id="service-scope-alert" className="bg-stone-50 border-l-4 border-stone-800 rounded-r-2xl p-5 shadow-sm space-y-2">
+              <div className="flex items-center gap-2">
+                <AlertCircle className="w-5 h-5 text-stone-800 shrink-0" />
+                <h4 className="font-sans text-sm font-bold text-stone-850 tracking-tight uppercase">
+                  Service Scope & Terms (ज़रूरी सूचना)
+                </h4>
+              </div>
+              <p className="font-sans text-xs text-stone-700 leading-relaxed">
+                यहाँ <strong>सिर्फ और सिर्फ पूरे बदन की मालish (Professional Full Body Massage Therapy)</strong> की जाएगी, इसके अलावा और कुछ नहीं। हम पूरी तरह से पेशेवर और स्वास्थ्य-संबंधित मालिश सेवाएं प्रदान करते हैं।
+              </p>
+              <div className="bg-stone-200/55 p-3 rounded-xl border border-stone-200/40 text-[11.5px] text-stone-800">
+                💬 <strong>बाकी कोई भी सवाल या जानकारी चाहिए?</strong> कृपया बेझिझक पहले हमें कॉल करके विस्तार से पूछ लें: 
+                <span className="block mt-1 font-bold text-stone-950 font-sans text-xs">
+                  📞 Call Nisar Awan at: +91 7051752305 (Baki baat call kar ke puch lo)
+                </span>
               </div>
             </div>
 
@@ -176,15 +200,26 @@ export default function App() {
                     <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-500" />
 
                     <div className="text-center py-4">
-                      <div className="w-12 h-12 bg-emerald-500/10 border border-emerald-500/30 rounded-full flex items-center justify-center mx-auto mb-3">
-                        <CalendarCheck2 className="w-6 h-6 text-emerald-400" />
+                      <div className="w-12 h-12 bg-amber-500/10 border border-amber-500/30 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <Phone className="w-6 h-6 text-amber-400 animate-pulse" />
                       </div>
                       <h3 className="font-sans text-lg font-black tracking-tight text-white">
-                        Your Sanctuary is Reserved!
+                        Call to Confirm Booking!
                       </h3>
-                      <p className="font-sans text-xs text-stone-400 mt-1 max-w-xs mx-auto">
-                        Your wellness reservation is confirmed. Please arrive 10 minutes prior to your start time to settle in.
+                      <p className="font-sans text-xs text-amber-400 font-bold mt-1.5 max-w-xs mx-auto uppercase tracking-wide">
+                        ⚠️ Phone kar ki booking karwani ho gi
                       </p>
+                      <p className="font-sans text-[11px] text-stone-300 mt-1 max-w-xs mx-auto leading-relaxed">
+                        Your request has been submitted. You must call <strong>Nisar Awan</strong> to confirm your doorstep service.
+                      </p>
+                      <div className="mt-3.5">
+                        <a 
+                          href="tel:+917051752305"
+                          className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-sans text-xs font-extrabold tracking-wider uppercase py-2.5 px-5 rounded-xl transition-all shadow-md"
+                        >
+                          📞 Call +91 7051752305 Now
+                        </a>
+                      </div>
                     </div>
 
                     {/* Ticket tear pattern */}
@@ -202,6 +237,11 @@ export default function App() {
                       <div className="flex justify-between">
                         <span className="text-stone-400">Guest Name:</span>
                         <span className="font-bold text-white">{activeBooking.clientName}</span>
+                      </div>
+
+                      <div className="flex justify-between">
+                        <span className="text-stone-400">Home Address:</span>
+                        <span className="font-bold text-amber-300 text-right max-w-[180px] break-words">{activeBooking.address}</span>
                       </div>
 
                       <div className="flex justify-between">
@@ -257,7 +297,7 @@ export default function App() {
                               return (
                                 <li key={addonId} className="flex justify-between text-[11px]">
                                   <span>• {ad?.name}</span>
-                                  <span className="font-semibold text-stone-400">+${ad?.price}</span>
+                                  <span className="font-semibold text-stone-400">+₹{ad?.price}</span>
                                 </li>
                               );
                             })}
@@ -297,15 +337,22 @@ export default function App() {
                       </p>
                     </div>
 
-                    {/* Total investment indicator */}
-                    <div className="flex justify-between items-center mb-6 px-1">
-                      <div>
-                        <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider">Total Investment</span>
-                        <span className="block text-2xl font-black text-white">${activeBooking.totalPrice}</span>
+                     {/* Total investment indicator */}
+                    <div className="flex flex-col gap-2 mb-6 px-1 border-t border-stone-800/60 pt-4">
+                      <div className="flex justify-between items-center">
+                        <div>
+                          <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider">Massage Treatment Fee</span>
+                          <span className="block text-2xl font-black text-white">₹{activeBooking.totalPrice.toLocaleString()}</span>
+                        </div>
+                        <span className="text-[11px] text-emerald-400 bg-emerald-950/40 border border-emerald-900 px-3 py-1.5 rounded-lg font-semibold">
+                          50% + 50% Payment Plan
+                        </span>
                       </div>
-                      <span className="text-[11px] text-emerald-400 bg-emerald-950/40 border border-emerald-900 px-3 py-1.5 rounded-lg font-semibold">
-                        Pay After Treatment
-                      </span>
+                      <div className="bg-stone-800/50 border border-stone-800/80 rounded-xl p-2.5 text-[10.5px] text-stone-300 space-y-1">
+                        <p className="font-semibold text-emerald-400">💰 payment scheme:</p>
+                        <p>• <strong>50% payment</strong> location par pahunchne par (on arrival)</p>
+                        <p>• <strong>50% payment</strong> kaam khatam hone ke baad (on completion)</p>
+                      </div>
                     </div>
 
                     {/* Success Actions */}

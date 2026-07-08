@@ -1,0 +1,6 @@
+{
+  "name": "Massage Therapy",
+  "description": "A serene, luxurious portal for discovering professional therapeutic massages, personalized mood-based treatment matching, and scheduling custom wellness sessions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
